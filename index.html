@@ -310,9 +310,31 @@
       color: var(--cyan);
     }
 
+    /* Support Box */
+    .support-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 1.75rem;
+      text-align: center;
+      margin: 1rem 0 2rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .support-box h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.65rem;
+    }
+
+    .support-box p {
+      color: var(--muted);
+      margin: 0 auto 1.4rem;
+      max-width: 520px;
+    }
+
     /* Footer */
     footer {
-      margin-top: 3rem;
+      margin-top: 1.5rem;
       padding: 2rem 0 2.5rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
@@ -346,6 +368,7 @@
       <div class="nav-links">
         <a href="#features">Features</a>
         <a href="#stations">23 Stations</a>
+        <a href="https://discord.gg/FcU7mKjRgA" target="_blank" rel="noopener">Support</a>
         <a href="./terms/">Terms</a>
         <a href="./privacy/">Privacy</a>
       </div>
@@ -358,7 +381,7 @@
         <p>Stream all 23 Leonida radio stations directly in your voice channel with real-time tracklists, interactive controls, and a permanent self-updating deck that never clogs chat.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1580367255043309660&permissions=3146752&integration_type=0&scope=bot+applications.commands">➕ Add to Discord</a>
-          <a class="btn btn-secondary" href="#stations">📻 Browse Stations</a>
+          <a class="btn btn-secondary" href="https://discord.gg/FcU7mKjRgA" target="_blank" rel="noopener">🐸 Need Help? Join Frog Labs</a>
         </div>
       </div>
 
@@ -441,9 +464,18 @@
       </div>
     </section>
 
+    <section id="support">
+      <div class="support-box">
+        <h2>Need Help?</h2>
+        <p>Run into a bug, have a feature idea, or want to test the live Radio Deck? Hop into the <strong>Frog Labs</strong> Discord server and open a ticket in <code>#support</code>.</p>
+        <a class="btn btn-primary" href="https://discord.gg/FcU7mKjRgA" target="_blank" rel="noopener">🐸 Join Frog Labs Support</a>
+      </div>
+    </section>
+
     <footer>
       <div>© 2026 <strong>Frog Labs</strong> • Built by JustACodingFrog</div>
       <div>
+        <a href="https://discord.gg/FcU7mKjRgA" target="_blank" rel="noopener">Support</a>
         <a href="./terms/">Terms of Service</a>
         <a href="./privacy/">Privacy Policy</a>
       </div>
