@@ -3,26 +3,451 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leonida Radio</title>
+  <title>Leonida Radio — 24/7 GTA VI Radio for Discord</title>
+  <meta name="description" content="Stream all 23 GTA VI (Leonida) radio stations 24/7 in Discord voice with live tracklists, a permanent Radio Deck, and zero chat clutter." />
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #0d0d14; color: #f5f5fa; display: flex; min-height: 100vh; align-items: center; justify-content: center; }
-    .card { max-width: 560px; padding: 2.5rem; background: #161622; border: 1px solid #ff2a8555; border-radius: 16px; text-align: center; }
-    h1 { color: #ff2a85; margin-top: 0; }
-    .btn { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background: #ff2a85; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
-    .links { margin-top: 1.75rem; font-size: 0.9rem; }
-    .links a { color: #aaa; margin: 0 0.75rem; text-decoration: none; }
-    .links a:hover { color: #fff; }
+    :root {
+      --bg: #07070d;
+      --card: rgba(20, 18, 34, 0.85);
+      --border: rgba(255, 42, 133, 0.28);
+      --pink: #ff2a85;
+      --cyan: #00e5ff;
+      --purple: #9b5cff;
+      --text: #f5f5fa;
+      --muted: #a6a6c0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(155, 92, 255, 0.16), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand span {
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 42, 133, 0.14);
+      border: 1px solid rgba(255, 42, 133, 0.4);
+      color: #ff80b5;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4.8vw, 3.6rem);
+      line-height: 1.08;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    h1 .grad {
+      background: linear-gradient(90deg, var(--pink), #ff7a59, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin: 0 0 1.8rem;
+      max-width: 520px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), #d61a6c);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(255, 42, 133, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(255, 42, 133, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    /* Preview Card */
+    .preview-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 0.85rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 42, 133, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .preview-wrap img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .preview-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.35rem 0.15rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Features */
+    section { padding: 3.25rem 0; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      margin: 0 0 0.45rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.4rem;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border);
+      transform: translateY(-3px);
+    }
+
+    .feature-icon {
+      font-size: 1.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Stations Grid */
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .station-pill {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .station-pill:hover {
+      border-color: rgba(0, 229, 255, 0.45);
+      background: rgba(0, 229, 255, 0.05);
+    }
+
+    .station-pill strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .station-pill span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Commands bar */
+    .cmds {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1.5rem;
+    }
+
+    .cmd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--cyan);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.15rem;
+    }
+
+    footer a:hover { color: var(--pink); }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2.75rem; }
+      footer { flex-direction: column; text-align: center; }
+      footer a { margin: 0 0.6rem; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>🌴 Leonida Radio</h1>
-    <p>Stream all 23 GTA VI radio stations 24/7 in Discord voice with live tracklists and a permanent Radio Deck.</p>
-    <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1580367255043309660&permissions=3146752&integration_type=0&scope=bot+applications.commands">Add to Discord</a>
-    <div class="links">
-      <a href="./terms/">Terms of Service</a>
-      <a href="./privacy/">Privacy Policy</a>
-    </div>
+  <div class="container">
+    <nav>
+      <a class="brand" href="./">🌴 <span>LEONIDA RADIO</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#stations">23 Stations</a>
+        <a href="./terms/">Terms</a>
+        <a href="./privacy/">Privacy</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="badge"><span class="dot"></span> 24/7 Live • 23 Stations Online</div>
+        <h1>The Ultimate <span class="grad">GTA VI Radio</span> Deck for Discord</h1>
+        <p>Stream all 23 Leonida radio stations directly in your voice channel with real-time tracklists, interactive controls, and a permanent self-updating deck that never clogs chat.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1580367255043309660&permissions=3146752&integration_type=0&scope=bot+applications.commands">➕ Add to Discord</a>
+          <a class="btn btn-secondary" href="#stations">📻 Browse Stations</a>
+        </div>
+      </div>
+
+      <div class="preview-wrap">
+        <img src="./radio.gif" alt="Leonida Radio live Discord deck preview" onerror="this.style.display='none';" />
+        <div class="preview-caption">
+          <span>🟢 Permanent Radio Deck (<code>/setup</code>)</span>
+          <span>Live Tracklist Sync</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="features">
+      <div class="section-title">
+        <h2>Built for Clean, Always-On Discord Servers</h2>
+        <p>No expiring buttons. No spammy embeds. Just tune in and vibe.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎛️</div>
+          <h3>Permanent Radio Deck</h3>
+          <p>Run <code>/setup</code> once to pin a persistent, self-updating deck in your music channel. Anyone in voice can tune in with a single click.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎶</div>
+          <h3>Live Tracklists</h3>
+          <p>Real-time <em>On Air Right Now</em> and <em>Up Next</em> song metadata synced every 30 seconds, plus a private full-station tracklist viewer.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧹</div>
+          <h3>Zero Chat Clutter</h3>
+          <p>Automatically morphs back to standby and disconnects when the voice channel empties. Survives restarts cleanly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Listener Controls</h3>
+          <p>Prev/Next, Refresh, Dropdown, and Stop stay locked to users inside the active voice channel so lurkers can't hijack the stream.</p>
+        </div>
+      </div>
+
+      <div class="cmds">
+        <span class="cmd">/setup</span>
+        <span class="cmd">/radio</span>
+        <span class="cmd">/nowplaying</span>
+        <span class="cmd">/stations</span>
+        <span class="cmd">/stop</span>
+        <span class="cmd">/help</span>
+      </div>
+    </section>
+
+    <section id="stations">
+      <div class="section-title">
+        <h2>All 23 Leonida Stations</h2>
+        <p>From 80s Vice City synth-pop to underground hip-hop, rock, and satire talk radio.</p>
+      </div>
+      <div class="stations-grid">
+        <div class="station-pill"><strong>AfroBank FM</strong><span>African Beats & Amapiano</span></div>
+        <div class="station-pill"><strong>Back Country Radio</strong><span>Outlaw Country & Folk</span></div>
+        <div class="station-pill"><strong>Circoloco Records</strong><span>Underground House & Techno</span></div>
+        <div class="station-pill"><strong>Cocoteo FM</strong><span>Reggaeton & Latin Urban</span></div>
+        <div class="station-pill"><strong>Dirty South Classics</strong><span>Southern Hip-Hop & Crunk</span></div>
+        <div class="station-pill"><strong>Emotion 98.3</strong><span>80s Soft Rock & Ballads</span></div>
+        <div class="station-pill"><strong>Flash FM</strong><span>Vice City Synth-Pop</span></div>
+        <div class="station-pill"><strong>Gloriana Blues Radio</strong><span>Delta Blues & Soul</span></div>
+        <div class="station-pill"><strong>Honey FM</strong><span>R&B & Modern Soul</span></div>
+        <div class="station-pill"><strong>Kaleidoscope FM</strong><span>Indie Rock & Alternative</span></div>
+        <div class="station-pill"><strong>Leonida Jazz Radio</strong><span>Smooth Jazz & Bebop</span></div>
+        <div class="station-pill"><strong>Radio La Ola</strong><span>Latin Pop & Salsa</span></div>
+        <div class="station-pill"><strong>Radio On-U</strong><span>Dub & Roots Reggae</span></div>
+        <div class="station-pill"><strong>Stockyard FM</strong><span>Bluegrass & Country Rock</span></div>
+        <div class="station-pill"><strong>Symphony FM</strong><span>Classical & Opera</span></div>
+        <div class="station-pill"><strong>The Chamber 106.6</strong><span>Hardcore Punk & Alt Rock</span></div>
+        <div class="station-pill"><strong>The Vault Radio</strong><span>Underground Hip-Hop</span></div>
+        <div class="station-pill"><strong>The Wipe</strong><span>Electronic & Club Anthems</span></div>
+        <div class="station-pill"><strong>Vice City Rap Radio</strong><span>Modern Hip-Hop & Trap</span></div>
+        <div class="station-pill"><strong>Vice City FM</strong><span>Classic 80s Pop & Rock</span></div>
+        <div class="station-pill"><strong>V-Rock</strong><span>Heavy Metal & Hard Rock</span></div>
+        <div class="station-pill"><strong>WKTT Talk Radio</strong><span>Satire, News & Talk</span></div>
+        <div class="station-pill"><strong>Worldwide FM</strong><span>Global Grooves & Afrobeat</span></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 <strong>Frog Labs</strong> • Built by JustACodingFrog</div>
+      <div>
+        <a href="./terms/">Terms of Service</a>
+        <a href="./privacy/">Privacy Policy</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
